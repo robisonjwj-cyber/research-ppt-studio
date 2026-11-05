@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+workbench/reconstructions/
+workbench/generated/
+*.pptx
+*.pdf
+*.zip
+.venv/
+.env
+.env.*
+!.env.example

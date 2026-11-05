@@ -57,4 +57,3 @@ node --check workbench/reconstructions.js
 ## License
 
 源码和自制几何示例采用 MIT。导入素材的权利归属见 THIRD_PARTY.md。
-

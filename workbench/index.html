@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>研版 · 科研 PPT 工作台</title>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<header class="top"><a href="index.html" class="brand"><span>研</span> 研版 <small>RESEARCH PPT STUDIO</small></a><a class="primary download-link" href="reconstructions.html">截图逐款复刻 →</a></header>
+<div class="shell">
+<aside><div class="index">模板索引 / INDEX</div><nav id="groups" aria-label="模板分类"></nav>
+<div class="note"><b>从汇报任务选版式</b><p>用研究结论、原始证据和验证关系填充模板。导出后可在 PowerPoint 中替换图表、调整形状。</p></div></aside>
+<main>
+<section class="hero"><div><div class="eyebrow">汇报版式 / 技术路线</div><h1>科研 PPT 工作台</h1><p>为申报答辩、组会和论文汇报挑一页。改好内容，再带走。</p></div><label class="palette">全库预览配色<select id="palette"></select><span id="swatches"></span></label></section>
+<div class="toolbar"><input type="search" id="search" placeholder="搜索模板、场景或关键词" aria-label="搜索模板"><span id="count" aria-live="polite"></span></div>
+<section id="gallery" class="gallery" aria-label="模板库"></section>
+<footer>研版 / 01 <span>模板内均为结构示例</span></footer>
+</main></div>
+<dialog id="editor" aria-labelledby="edit-title">
+<header class="dialog-top"><div><span class="eyebrow">模板编辑器</span><h2 id="edit-title"></h2></div><form method="dialog"><button class="plain" aria-label="关闭编辑器">×</button></form></header>
+<div class="edit-grid"><div><div id="preview" class="preview"></div><p id="use"></p><label for="brief">给 Codex 的补充说明</label><textarea id="brief" rows="3" placeholder="填写听众、时长、原始资料路径、需要的整套页数等"></textarea></div><form id="fields"></form></div>
+<div class="actions"><span id="status" role="status"></span><button id="download-brief">下载 Codex 需求单</button><button id="export" class="primary">导出可编辑 PPTX ↓</button></div>
+</dialog>
+</body></html>

@@ -47,7 +47,7 @@ py -3 -B workbench/import_native.py "PPTX 文件夹"
 
 模板原稿保留完整可编辑对象、母版与版式，工作台同时提供每页的真实渲染预览。选择结果包含原稿与源页码，下载按钮提供原始整套 PPTX。
 
-本私有仓库的 [原生模板资源包](https://github.com/robisonjwj-cyber/research-ppt-studio/releases/tag/native-templates-2026-11-05) 包含 11 套、175 页。下载后解压到 workbench 目录，形成 native_templates 子目录。资源独立于源码分发，遵循各模板的原始使用授权。
+本私有仓库的 [原生模板资源包](https://github.com/robisonjwj-cyber/research-ppt-studio/releases/tag/native-templates-2026-11-05) 包含 10 套、169 页。下载后解压到 workbench 目录，形成 native_templates 子目录。资源独立于源码分发，遵循各模板的原始使用授权。
 
 ### 截图分层图库
 
@@ -71,3 +71,4 @@ node --check workbench/reconstructions.js
 ## License
 
 源码和自制几何示例采用 MIT。导入素材的权利归属见 THIRD_PARTY.md。
+

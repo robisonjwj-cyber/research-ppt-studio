@@ -39,6 +39,8 @@ description: Use when making Chinese research presentations or editable technica
 
 ## 本地工作台
 
+原生 PPT 模板可导入为逐页样式。用户选择 `native-XX-YYY` 时，读取 [原生模板使用规则](references/native-templates.md)，按清单定位原稿与源页，复用母版、版式和对象。原生模板下载链接指向完整原稿，页预览用于选型与定位。
+
 用户要求贴近收藏中的某一款时，先在工作台「截图逐款复刻」按来源编号核对原版构图，再从对应分层 PPTX 迁移框架。原图裁切只用于对照。含识别文字的页面需校订，低清标签和图表按独立图像处理。换入用户的正文与证据后检查其标题、色带、连线与对应关系。
 
 Windows 双击同目录的 `启动科研PPT工作台.cmd`，或运行 `py -3 -B workbench/server.py --open`。选模板、配色并编辑文本后可下载单页原生 PPTX。可下载 Markdown 需求单，与论文、申报书、原始图表一起交给本技能继续制作。完整说明见 [使用说明](README.md)。

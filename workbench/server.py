@@ -41,7 +41,19 @@ class Handler(BaseHTTPRequestHandler):
             catalog_file = ROOT / "reconstructions/catalog.json"
             catalog = json.loads(catalog_file.read_text(encoding="utf8")) if catalog_file.is_file() else ensure_examples(ROOT)
             catalog["bundle"] = (ROOT / "reconstructions/all-layouts.zip").is_file()
+            native_file = ROOT / "native_templates/catalog.json"
+            if native_file.is_file():
+                native = json.loads(native_file.read_text(encoding="utf8"))
+                catalog["items"].extend(native["items"])
+                catalog["groups"] = native["groups"]
             self.send(json.dumps(catalog), "application/json")
+        elif re.fullmatch(r"/native/native-\d{2}(?:-\d{3})?\.(webp|pptx)",url):
+            asset = ROOT / "native_templates" / url.rsplit("/",1)[1]
+            if asset.is_file():
+                self.send(asset.read_bytes(),PPTX if asset.suffix==".pptx" else "image/webp",
+                          name=asset.name if asset.suffix==".pptx" else None)
+            else:
+                self.send("文件不存在", "text/plain; charset=utf-8", 404)
         elif re.fullmatch(r"/examples/[a-z0-9-]+\.(svg|pptx)",url):
             asset = ROOT / "generated" / url.rsplit("/",1)[1]
             if asset.is_file():

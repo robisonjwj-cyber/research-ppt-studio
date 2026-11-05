@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 workbench/reconstructions/
 workbench/generated/
+workbench/native_templates/
 *.pptx
 *.pdf
 *.zip

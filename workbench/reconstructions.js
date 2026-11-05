@@ -16,7 +16,8 @@ function pageNumbers(value) {
   return [...pages].sort((a,b) => a-b);
 }
 function describe(item) {
-  return "「" + groups[item.group] + "」 / " + item.id + "（" + item.title + "）";
+  const origin = item.nativeTemplate ? "；原稿《" + item.source + "》第 " + item.sourcePage + " 页" : "";
+  return "「" + groups[item.group] + "」 / " + item.id + "（" + item.title + origin + "）";
 }
 function updatePlan() {
   const list = byId("page-plan"), lines = ["请按以下样式分配制作 PPT。"];
@@ -86,7 +87,7 @@ function render() {
     body.append(make("span","meta",item.id + " / " + groups[item.group]), make("h2","",item.title));
     open.append(img,body);
     const lower = make("div","card-end");
-    const file = make("a","download-link","PPTX ↓");
+    const file = make("a","download-link",item.nativeTemplate ? "原始整套 PPTX ↓" : "PPTX ↓");
     download(file,item);
     const select = make("button","primary","选择此风格");
     select.onclick = () => choose(item);
@@ -96,12 +97,14 @@ function render() {
       byId("original-title").textContent = item.title + " / " + item.id;
       byId("original-image").src = img.src;
       byId("original-image").alt = item.title;
-      byId("rendered-image").src = item.example ? img.src : "/reconstructions/" + item.id + "-render.webp";
+      byId("rendered-image").src = item.render || (item.example ? img.src : "/reconstructions/" + item.id + "-render.webp");
       byId("rendered-image").alt = item.title + "的预览";
+      byId("original-image").previousElementSibling.textContent = item.nativeTemplate ? "原生模板页" : "截图裁切";
       byId("rendered-image").previousElementSibling.textContent = item.example ? "可编辑结构预览" : "PowerPoint 实际渲染";
       byId("object-count").textContent = "PPTX 图层：原生形状 " + item.native + " 个 · 可编辑文字 " +
         item.text + " 段 · 局部图像 " + item.patches + " 块。";
       download(byId("original-download"),item);
+      byId("original-download").textContent = item.nativeTemplate ? "下载原始整套 PPTX ↓" : "下载分层 PPTX ↓";
       byId("choose-original").onclick = () => choose(item);
       byId("original").showModal();
     };
@@ -114,6 +117,12 @@ async function start() {
   if (!res.ok) throw new Error("复刻目录不可用");
   const catalog = await res.json();
   items = catalog.items;
+  Object.assign(groups,catalog.groups || {});
+  if (items.some(item => item.nativeTemplate)) {
+    document.querySelector("h1").textContent = "科研 PPT 样式工作台";
+    document.querySelector(".hero p").textContent = "浏览截图版式与原生 PPT 模板页，为整套汇报或每一页选择排版。";
+    document.title = "科研 PPT 样式工作台";
+  }
   if (items.every(item => item.example)) {
     document.querySelector("h1").textContent = "样式工作台";
     document.querySelector(".hero p").textContent = "浏览自制布局，选择整套或逐页排版样式，并下载可编辑 PPTX 示例。";

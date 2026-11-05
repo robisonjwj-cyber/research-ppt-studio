@@ -6,4 +6,6 @@
 
 本地扩展图库放在 workbench/reconstructions，导出的 PPT 与个人文档同样应单独管理。仓库忽略这些目录与生成文件。
 
+原生 PPT 模板放在 workbench/native_templates。本私有仓库的 Release 资源包可包含用户指定同步的模板原稿与其预览，这些素材保留各自权利归属，MIT 源码许可证不覆盖其素材授权。
+
 运行依赖 python-pptx（MIT）、Pillow（HPND）。依赖由包管理器安装，其许可证随各自发行版提供。可选论文解析工具 PyMuPDF 采用其自身许可证，使用前按项目需求核对。商业发行时请核对实际安装版本的许可文本。
